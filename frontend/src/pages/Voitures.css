@@ -1,0 +1,174 @@
+:root {
+  --primary-color: #ff4f00;
+  --primary-hover: #e14200;
+  --secondary-color: #fedabb;
+  --secondary-hover: #ffd8aa;
+  --bg-light: #f7f7f7;
+  --text-dark: #222;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --transition: 0.3s ease;
+}
+
+.voitures-bg {
+  min-height: 100vh;
+  background: var(--bg-light);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 6rem 1rem;
+  overflow-x: hidden;
+}
+
+.voitures-card {
+  width: 100%;
+  max-width: 1100px;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.07);
+  padding: 3rem 2rem;
+  margin-bottom: 4rem;
+  animation: fadeIn var(--transition) forwards;
+}
+
+.voitures-title {
+  text-align: center;
+  font-size: 2.4rem;
+  color: var(--primary-color);
+  margin-bottom: 2.5rem;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.voitures-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+.voitures-filtres select,
+.voitures-filtres input {
+  appearance: none;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 0.8rem;
+  padding: 0.75rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.voitures-filtres select:focus,
+.voitures-filtres input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.voiture-slide {
+  padding: 0 1rem;
+}
+
+.voiture-card {
+  background: #fff;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.voiture-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+}
+.voiture-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.voiture-marque {
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  margin: 1rem;
+}
+.voiture-info {
+  margin: 0 1rem 0.5rem;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.voiture-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin: auto 1rem 1rem;
+}
+.voiture-btn,
+.contact-btn {
+  flex: 1;
+  text-align: center;
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 0.8rem;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background var(--transition), transform var(--transition);
+}
+.contact-btn {
+  background: var(--secondary-color);
+  color: var(--text-dark);
+}
+.voiture-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+.contact-btn:hover {
+  background: var(--secondary-hover);
+  transform: translateY(-2px);
+}
+
+.fav-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  transition: transform var(--transition), color var(--transition);
+}
+.fav-btn:hover {
+  transform: scale(1.2);
+  color: var(--secondary-color);
+}
+
+.slick-dots {
+  bottom: -30px;
+}
+.slick-dots li button:before {
+  font-size: 12px;
+  color: #ccc;
+  transition: color var(--transition);
+}
+.slick-dots li.slick-active button:before {
+  color: var(--primary-color);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .voiture-img { height: 180px; }
+}
+@media (max-width: 600px) {
+  .voitures-title { font-size: 2rem; }
+  .voiture-img { height: 150px; }
+  .voitures-filtres { gap: 0.5rem; }
+  .voiture-card { margin-bottom: 1rem; }
+}

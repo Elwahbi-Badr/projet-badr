@@ -1,0 +1,126 @@
+:root {
+  --primary-color: #ff4f00;
+  --primary-hover: #e14200;
+  --secondary-color: #fedabb;
+  --bg-light: #f7f7f7;
+  --text-dark: #222222;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --error-color: #e74c3c;
+  --success-color: #28a745;
+  --transition: 0.3s ease;
+}
+
+.vendre-bg {
+  min-height: 100vh;
+  background: var(--bg-light);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 6rem 1rem;
+  overflow-x: hidden;
+}
+
+.vendre-card {
+  width: 100%;
+  max-width: 600px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+  padding: 3rem 2.5rem;
+  animation: slideUp var(--transition) forwards;
+}
+
+.vendre-title {
+  text-align: center;
+  font-size: 2.6rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.vendre-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.vendre-form input,
+.vendre-form textarea {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 0.8rem;
+  padding: 0.9rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.vendre-form input:focus,
+.vendre-form textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.vendre-btn {
+  display: block;
+  width: max-content;
+  margin: 1rem auto 0;
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.8rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.vendre-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.vendre-error {
+  color: var(--error-color);
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.vendre-success {
+  color: var(--success-color);
+  font-weight: 600;
+  text-align: center;
+  margin: 2rem 0;
+  font-size: 1.2rem;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .vendre-card {
+    padding: 2.5rem 1.5rem;
+  }
+  .vendre-title {
+    font-size: 2.2rem;
+  }
+}
+@media (max-width: 480px) {
+  .vendre-card {
+    margin: 0 0.5rem;
+  }
+  .vendre-title {
+    font-size: 2rem;
+  }
+}

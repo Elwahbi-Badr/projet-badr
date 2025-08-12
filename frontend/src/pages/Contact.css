@@ -1,0 +1,167 @@
+:root {
+  --primary-color: #ff4f00;
+  --primary-hover: #e14200;
+  --secondary-color: #fedabb;
+  --bg-light: #f7f7f7;
+  --text-dark: #222222;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --transition: 0.3s ease;
+}
+
+
+.contact2-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--bg-light);
+  min-height: 80vh;
+  padding: 4rem 1rem;
+  gap: 2rem;
+  animation: fadeIn var(--transition) forwards;
+}
+
+
+.contact2-left {
+  flex: 1 1 350px;
+  max-width: 420px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 1.5rem 0 0 1.5rem;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.contact2-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+.contact2-desc {
+  color: var(--text-dark);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.contact2-desc a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+.contact2-desc a:hover {
+  color: var(--primary-hover);
+}
+
+.contact2-socials {
+  display: flex;
+  gap: 1rem;
+}
+.contact2-socials a {
+  color: var(--text-dark);
+  font-size: 1.4rem;
+  transition: color var(--transition), transform var(--transition);
+}
+.contact2-socials a:hover {
+  color: var(--primary-color);
+  transform: scale(1.1);
+}
+
+.contact2-info {
+  color: var(--text-dark);
+  font-size: 1rem;
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+.contact2-right {
+  flex: 2 1 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  background: transparent;
+}
+.contact2-form {
+  width: 100%;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.contact2-row {
+  display: flex;
+  gap: 1rem;
+}
+.contact2-row input,
+.contact2-row select,
+.contact2-row textarea {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 0.8rem;
+  font-size: 1rem;
+  color: var(--text-dark);
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: border var(--transition), transform var(--transition);
+}
+.contact2-row input:focus,
+.contact2-row select:focus,
+.contact2-row textarea:focus {
+  outline: none;
+  border: 1.5px solid var(--primary-color);
+  transform: translateY(-2px);
+}
+.contact2-row textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.contact2-btn {
+  align-self: flex-end;
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.9rem 2.2rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: background var(--transition), transform var(--transition);
+}
+.contact2-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .contact2-left,
+  .contact2-right {
+    max-width: 100%;
+    border-radius: 1rem;
+  }
+}
+@media (max-width: 600px) {
+  .contact2-container {
+    flex-direction: column;
+    padding: 2rem 1rem;
+  }
+  .contact2-row {
+    flex-direction: column;
+  }
+}

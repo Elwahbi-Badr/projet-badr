@@ -1,0 +1,116 @@
+:root {
+  --primary-color: #ff4f00;
+  --primary-hover: #e14200;
+  --secondary-color: #fedabb;
+  --bg-light: #f7f7f7;
+  --text-dark: #222;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --transition: 0.3s ease;
+}
+
+.voitures-bg {
+  min-height: 100vh;
+  background: var(--bg-light);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 6rem 1rem;
+  overflow-x: hidden;
+}
+
+.voitures-card {
+  width: 100%;
+  max-width: 1100px;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.07);
+  padding: 3rem 2rem;
+  margin-bottom: 4rem;
+  animation: fadeIn var(--transition) forwards;
+  color: white !important;
+}
+
+.voitures-title {
+  text-align: center;
+  font-size: 2.4rem;
+  color: var(--primary-color);
+  margin-bottom: 2.5rem;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Favoris Line */
+.fav-line {
+  display: flex;
+  align-items: center;
+  background: var(--card-bg);
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.fav-line:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+}
+.fav-line img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+.fav-line span {
+  flex: 1;
+  margin-left: 14px;
+  color: var(--text-dark);
+}
+.fav-line .fav-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  cursor: pointer;
+  transition: transform var(--transition), color var(--transition);
+  margin-left: auto;
+}
+.fav-line .fav-btn:hover {
+  transform: scale(1.2);
+  color: var(--secondary-color);
+}
+.fav-line .voiture-btn {
+  background: var(--primary-color);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 0.8rem;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background var(--transition), transform var(--transition);
+  margin-left: 0.5rem;
+}
+.fav-line .voiture-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .fav-line {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .fav-line img {
+    margin-bottom: 0.75rem;
+  }
+  .fav-line .voiture-btn {
+    margin: 0.75rem 0 0 0;
+  }
+}
